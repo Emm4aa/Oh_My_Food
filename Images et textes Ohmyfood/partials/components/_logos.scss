@@ -1,0 +1,16 @@
+//  LOGO 
+@use '../abstracts/variables' as *;
+
+.logo {
+  font-family: $police-titre;
+  font-size: 1.6rem;
+  color: $noir;
+
+  //footer
+  &-footer {
+    display: inline-block;
+    color: $blanc;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+}

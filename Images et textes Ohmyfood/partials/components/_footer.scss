@@ -1,0 +1,28 @@
+
+@use '../abstracts/variables' as *;
+
+footer {
+  background-color: $gris-fonce;
+  color: $blanc;
+  padding: 25px 20px;
+
+  li {
+    margin-bottom: 12px;
+
+    // 2premier liens en gras
+    &:nth-child(-n + 2) {
+      font-weight: 700;
+    }
+  }
+
+  // Petit espace après chaque icône
+  i {
+    width: 1.2em;
+    margin-right: 8px;
+    text-align: center;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+}

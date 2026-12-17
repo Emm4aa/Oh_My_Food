@@ -1,0 +1,184 @@
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+//  Header de la page menu 
+.header-menu {
+  position: relative;
+  flex-direction: row;
+  justify-content: center;
+
+  .retour {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+  }
+
+  @include a-partir-de($tablette) {
+    justify-content: space-between;
+    padding: 25px 60px;
+
+    .retour {
+      position: static;
+      transform: none;
+      order: -1;
+    }
+  }
+}
+
+//  Grande photo du haut
+.page-menu {
+  main {
+    @include a-partir-de($tablette) {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+  }
+
+  .hero {
+    height: 180px;
+    object-fit: cover;
+
+    @include a-partir-de($tablette) {
+      height: 300px;
+    }
+  }
+}
+
+//  Carte blanche du menu 
+.menu {
+  position: relative;
+  margin-top: -25px;
+  padding: 25px 20px 40px;
+  background-color: $blanc;
+  border-radius: 25px 25px 0 0;
+
+  // Titre du restaurant + cœur
+  &-titre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+
+    h1 {
+      font-family: $police-titre;
+      font-size: 1.4rem;
+      font-weight: 400;
+    }
+  }
+}
+
+//  Catégories  
+.categorie {
+  margin-bottom: 25px;
+
+  h2 {
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: $gris-texte;
+    margin-bottom: 15px;
+
+    //  barre verte   
+    &::after {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 2px;
+      margin-top: 6px;
+      border-radius: 2px;
+      background-color: $vert-souligne;
+    }
+  }
+
+  li {
+    margin-bottom: 10px;
+  }
+}
+
+
+.plat {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background-color: $blanc;
+  border-radius: 10px;
+  overflow: hidden; // la bande verte suit les coins arrondis
+  cursor: pointer;
+  @include ombre(0.1);
+
+  // La case à cocher est cachée : c'est le clic sur le label qui la coche
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  // Accessibilité
+  &:focus-within {
+    outline: 2px solid $violet;
+  }
+
+  // Nom plat + description
+  &-texte {
+    flex: 1;
+    padding: 12px 15px;
+
+    h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 0.7rem;
+      font-weight: 300;
+    }
+  }
+
+  .prix {
+    align-self: center;
+    padding-right: 15px;
+  }
+
+  // Bande verte
+  .coche {
+    flex-shrink: 0;
+    width: 0;
+    background-color: $vert-selection;
+    color: $blanc;
+    font-size: 1.3rem;
+    overflow: hidden;
+    transition: width 0.3s ease;
+    @include flex-centre;
+
+    i {
+      transform: scale(0);
+      transition: transform 0.25s ease 0.1s;
+    }
+  }
+
+  //la bande s'ouvre et la coche apparaît
+  input:checked ~ .coche {
+    width: 60px;
+
+    i {
+      transform: scale(1);
+    }
+  }
+}
+
+// Prix 
+.prix {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+// Zone du bouton  Commander 
+.commande {
+  text-align: center;
+  margin-top: 30px;
+}

@@ -1,0 +1,15 @@
+//  BOUTONS
+//  Bouton violet en dégradé : « Explorer nos restaurants »
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.bouton {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 25px;
+  color: $blanc;
+  font-size: 0.85rem;
+  @include degrade-violet;
+  box-shadow: 0 6px 12px rgba($violet, 0.3);
+}

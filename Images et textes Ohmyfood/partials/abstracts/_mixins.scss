@@ -1,0 +1,28 @@
+//  MIXINS
+
+@use 'variables' as *;
+
+// Applique des styles à partir d'une largeur d'écran
+
+@mixin a-partir-de($largeur) {
+  @media (min-width: $largeur) {
+    @content;
+  }
+}
+
+//Opacite
+@mixin ombre($opacite: 0.12) {
+  box-shadow: 0 4px 12px rgba($noir, $opacite);
+}
+
+// Dégradé des boutons
+@mixin degrade-violet {
+  background: linear-gradient(90deg, $rose, $violet);
+}
+
+// Centre le contenu horizontalement et verticalement
+@mixin flex-centre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
