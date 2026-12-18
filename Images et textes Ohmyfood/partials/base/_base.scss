@@ -1,0 +1,40 @@
+// ==========================================================
+//  BASE
+//  Remise à zéro et styles de départ qui s'appliquent à
+//  tout le site (police, couleurs de base, liens, listes…).
+// ==========================================================
+@use '../abstracts/variables' as *;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $police-texte;
+  color: $noir;
+  background-color: $blanc;
+  line-height: 1.4;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
