@@ -356,6 +356,16 @@ footer a:hover {
   border-radius: 6px;
 }
 
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 .header-menu {
   position: relative;
   flex-direction: row;
@@ -440,6 +450,34 @@ footer a:hover {
   margin-bottom: 10px;
 }
 
+.categorie:nth-of-type(1) {
+  --delai-groupe: 0s;
+}
+
+.categorie:nth-of-type(2) {
+  --delai-groupe: 0.4s;
+}
+
+.categorie:nth-of-type(3) {
+  --delai-groupe: 0.8s;
+}
+
+.categorie li:nth-child(1) {
+  --delai-plat: 0s;
+}
+
+.categorie li:nth-child(2) {
+  --delai-plat: 0.12s;
+}
+
+.categorie li:nth-child(3) {
+  --delai-plat: 0.24s;
+}
+
+.categorie li:nth-child(4) {
+  --delai-plat: 0.36s;
+}
+
 .plat {
   position: relative;
   display: flex;
@@ -449,6 +487,8 @@ footer a:hover {
   overflow: hidden;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  animation: apparition 0.5s ease both;
+  animation-delay: calc(var(--delai-groupe, 0s) + var(--delai-plat, 0s));
 }
 .plat input {
   position: absolute;
@@ -460,13 +500,19 @@ footer a:hover {
 }
 .plat-texte {
   flex: 1;
+  min-width: 0;
   padding: 12px 15px;
 }
-.plat-texte h3 {
+.plat-nom {
+  display: block;
   font-size: 0.85rem;
   font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.plat-texte p {
+.plat-description {
+  display: block;
   font-size: 0.7rem;
   font-weight: 300;
 }
@@ -487,16 +533,23 @@ footer a:hover {
   justify-content: center;
 }
 .plat .coche i {
-  transform: scale(0);
-  transition: transform 0.25s ease 0.1s;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: transform 0.3s ease 0.1s, opacity 0.2s ease 0.1s;
 }
 .plat input:checked ~ .coche {
   width: 60px;
 }
 .plat input:checked ~ .coche i {
-  transform: scale(1);
+  opacity: 1;
+  transform: translateX(0);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .plat {
+    animation: none;
+  }
+}
 .prix {
   font-size: 0.8rem;
   font-weight: 700;

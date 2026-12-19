@@ -2,7 +2,19 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
-//  Header de la page menu 
+//Apparition des plats
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .header-menu {
   position: relative;
   flex-direction: row;
@@ -28,7 +40,7 @@
   }
 }
 
-//  Grande photo du haut
+//Photo
 .page-menu {
   main {
     @include a-partir-de($tablette) {
@@ -47,7 +59,6 @@
   }
 }
 
-//  Carte blanche du menu 
 .menu {
   position: relative;
   margin-top: -25px;
@@ -70,7 +81,6 @@
   }
 }
 
-//  Catégories  
 .categorie {
   margin-bottom: 25px;
 
@@ -82,7 +92,7 @@
     color: $gris-texte;
     margin-bottom: 15px;
 
-    //  barre verte   
+    //barre verte
     &::after {
       content: '';
       display: block;
@@ -99,6 +109,18 @@
   }
 }
 
+// Décalage
+@for $g from 1 through 3 {
+  .categorie:nth-of-type(#{$g}) {
+    --delai-groupe: #{($g - 1) * 0.4}s;
+  }
+}
+
+@for $i from 1 through 4 {
+  .categorie li:nth-child(#{$i}) {
+    --delai-plat: #{($i - 1) * 0.12}s;
+  }
+}
 
 .plat {
   position: relative;
@@ -110,32 +132,44 @@
   cursor: pointer;
   @include ombre(0.1);
 
-  // La case à cocher est cachée : c'est le clic sur le label qui la coche
+  // Apparition au chargement
+  animation: apparition 0.5s ease both;
+  animation-delay: calc(var(--delai-groupe, 0s) + var(--delai-plat, 0s));
+
+  // case à cocher est cachée
   input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
   }
 
-  // Accessibilité
+  // Accessibilité 
   &:focus-within {
     outline: 2px solid $violet;
   }
 
-  // Nom plat + description
+  
   &-texte {
     flex: 1;
+    min-width: 0;
     padding: 12px 15px;
+  }
 
-    h3 {
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
 
-    p {
-      font-size: 0.7rem;
-      font-weight: 300;
-    }
+  &-nom {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+ 
+  &-description {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 300;
   }
 
   .prix {
@@ -154,30 +188,40 @@
     transition: width 0.3s ease;
     @include flex-centre;
 
+    // coche coulisse de la droite + gauche
     i {
-      transform: scale(0);
-      transition: transform 0.25s ease 0.1s;
+      opacity: 0;
+      transform: translateX(40px);
+      transition: transform 0.3s ease 0.1s, opacity 0.2s ease 0.1s;
     }
   }
 
-  //la bande s'ouvre et la coche apparaît
+  //coche 
   input:checked ~ .coche {
     width: 60px;
 
     i {
-      transform: scale(1);
+      opacity: 1;
+      transform: translateX(0);
     }
   }
 }
 
-// Prix 
+// Accessibilité 
+@media (prefers-reduced-motion: reduce) {
+  .plat {
+    animation: none;
+  }
+}
+
+// Prix)
 .prix {
   font-size: 0.8rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
-// Zone du bouton  Commander 
+//Commander
 .commande {
   text-align: center;
   margin-top: 30px;
