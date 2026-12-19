@@ -1,7 +1,7 @@
-//Favoris
+
 @use '../abstracts/variables' as *;
 
-// Anim battement
+// battement 
 @keyframes battement {
   0% {
     transform: scale(0.5);
@@ -17,12 +17,12 @@
 .favori {
   display: inline-block;
   position: relative;
-  font-size: 1.3rem;
-  line-height: 1;
+  font-size: 1.1rem;
+  line-height: 1.2;
   color: $noir;
   cursor: pointer;
 
-  //  case à cocher recouvre le cœur mais reste invisible
+  
   input {
     position: absolute;
     top: 0;
@@ -42,15 +42,19 @@
   // Cœur plein caché par défaut
   .plein {
     display: none;
-    color: $violet;
+    background: linear-gradient(to top, $rose, $violet);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
   }
 
-  // Au survol : le cœur grossit légèrement
+  //survol
   &:hover i {
     transform: scale(1.15);
   }
 
-  // Quand c'est coché : on affiche le cœur plein avec l'animation
+  
   input:checked ~ .vide {
     display: none;
   }
@@ -60,7 +64,7 @@
     animation: battement 0.4s ease;
   }
 
-  // Accessibilité
+  
   input:focus-visible ~ i {
     outline: 2px solid $violet;
     outline-offset: 3px;

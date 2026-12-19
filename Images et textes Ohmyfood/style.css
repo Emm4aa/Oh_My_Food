@@ -68,8 +68,8 @@ h2 {
 .favori {
   display: inline-block;
   position: relative;
-  font-size: 1.3rem;
-  line-height: 1;
+  font-size: 1.1rem;
+  line-height: 1.2;
   color: #000;
   cursor: pointer;
 }
@@ -89,7 +89,11 @@ h2 {
 }
 .favori .plein {
   display: none;
-  color: #8d5be0;
+  background: linear-gradient(to top, #c15bd9, #8d5be0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 .favori:hover i {
   transform: scale(1.15);
@@ -154,6 +158,60 @@ footer a:hover {
   text-decoration: underline;
 }
 
+@keyframes rebond {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes disparition {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.chargement {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  animation: disparition 0.5s ease 1.6s forwards;
+}
+.chargement-logo {
+  font-size: 2.4rem;
+}
+.chargement-points {
+  display: flex;
+  gap: 10px;
+}
+.chargement-points span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #c15bd9, #8d5be0);
+  animation: rebond 1s ease-in-out infinite;
+}
+.chargement-points span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.chargement-points span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chargement {
+    display: none;
+  }
+}
 .intro {
   text-align: center;
   padding: 40px 20px 50px;
@@ -449,14 +507,3 @@ footer a:hover {
   text-align: center;
   margin-top: 30px;
 }/*# sourceMappingURL=style.css.map */
-
-.plat-nom {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-.plat-description {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 300;
-}
